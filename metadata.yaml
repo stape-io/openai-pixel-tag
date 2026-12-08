@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://github.com/stape-io/openai-pixel-tag'
 versions:
+  - sha: ed664fa201137e30ed76b4c1e2fbea9f788121e6
+    changeNotes: Call gtmOnSuccess or gtmOnFailure exactly once.
   - sha: 8fb89284e60a30624a90c664239458fc9ebb0b70
     changeNotes: Updated tag icon/logo.
   - sha: 994da5bff77c8c90abf89a3506cd500a562ec7c4

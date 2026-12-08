@@ -579,14 +579,18 @@ const Object = require('Object');
 const sha256 = require('sha256');
 const templateStorage = require('templateStorage');
 
-// Call-once methods.
-let gtmOnSuccess = () => {
-  gtmOnSuccess = () => {};
+// Call-once methods. They share one flag, so only the first call of either one reaches GTM.
+let isTagExecutionFinished = false;
+
+const gtmOnSuccess = () => {
+  if (isTagExecutionFinished) return;
+  isTagExecutionFinished = true;
   return data.gtmOnSuccess();
 };
 
-let gtmOnFailure = () => {
-  gtmOnFailure = () => {};
+const gtmOnFailure = () => {
+  if (isTagExecutionFinished) return;
+  isTagExecutionFinished = true;
   return data.gtmOnFailure();
 };
 
@@ -1759,6 +1763,30 @@ scenarios:
 
     assertThat(injectScriptCalls.length).isEqualTo(1);
     assertThat(injectScriptCalls[0].url).isEqualTo('https://bzrcdn.openai.com/sdk/oaiq.min.js');
+- name: '[Consent] GCM deferred SDK load failure after consent is granted does not
+    call gtmOnFailure'
+  code: |-
+    const testData = assign(assign({}, mockData), { enableGoogleConsentMode: true });
+    mock('isConsentGranted', () => false);
+
+    let consentListenerCallback;
+    mock('addConsentListener', (type, callback) => {
+      consentListenerCallback = callback;
+    });
+    mock('injectScript', (url, onsuccess, onfailure) => {
+      injectScriptCalls.push({ url: url });
+      onfailure();
+    });
+
+    runCode(testData);
+
+    assertApi('gtmOnSuccess').wasCalled();
+
+    consentListenerCallback('ad_storage', true);
+
+    assertThat(injectScriptCalls.length).isEqualTo(1);
+    assertThat(injectScriptCalls[0].url).isEqualTo('https://bzrcdn.openai.com/sdk/oaiq.min.js');
+    assertApi('gtmOnFailure').wasNotCalled();
 - name: '[Consent] GCM listener is registered only once across multiple runCode calls'
   code: |-
     const testData = assign(assign({}, mockData), { enableGoogleConsentMode: true });
@@ -2527,6 +2555,10 @@ setup: |-
 
 
 ___NOTES___
+
+2026-12-08 - Change Notes:
+  - Report the tag's result to GTM exactly once: gtmOnSuccess and gtmOnFailure now share one flag, so when Google Consent Mode delays loading the OpenAI Pixel SDK and it then fails to load, GTM no longer receives a failure after the success it already got
+  - Add a test for a script load that waits for consent and then fails
 
 2026-11-23 - Change Notes:
   - Update the tag icon to the new Stape logo design.
