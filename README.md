@@ -99,7 +99,7 @@ When **Automatic Data Layer Mapping** is enabled, the tag parses the following f
 - **GA4 e-commerce**: `items[]` array with `item_id`, `item_name`, `price`, `quantity`; top-level `value` and `currency`.
 - **Universal Analytics e-commerce**: `ecommerce[action].products[]` with `id`, `name`, `price`, `quantity`; `actionField.revenue`; `currencyCode`.
 
-Use the **"Most Recent Data Layer Event Only"** option to restrict data reading to version 1 (most recent event push), ignoring recursive merges.
+The **"Most Recent Data Layer Event Only"** option (enabled by default) restricts data reading to version 1 (most recent event push), ignoring recursive merges.
 
 ### Debugging
 
