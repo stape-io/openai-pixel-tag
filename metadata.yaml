@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://github.com/stape-io/openai-pixel-tag'
 versions:
+  - sha: f9b3ca569c8b58c719b87d58be48d7f195cc0f45
+    changeNotes: Ignore recursive Data Layer merges by default on new tags.
   - sha: ed664fa201137e30ed76b4c1e2fbea9f788121e6
     changeNotes: Call gtmOnSuccess or gtmOnFailure exactly once.
   - sha: 8fb89284e60a30624a90c664239458fc9ebb0b70
