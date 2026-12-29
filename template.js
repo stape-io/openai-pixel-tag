@@ -54,6 +54,9 @@ if (pixelIds.length === 0) {
 // Manual: only reaches here with consent granted.
 // GCM: reaches here in any case (granted or denied)
 getOrCreateQueue();
+if (data.enableGoogleConsentMode) {
+  syncPixelConsent('ad_storage', isManualOrGCMConsentGranted);
+}
 sendEvent(data, isManualOrGCMConsentGranted, pixelIds);
 pushEventIdToDataLayer(data);
 
@@ -188,9 +191,12 @@ function getUserData(data, isManualOrGCMConsentGranted, onDone) {
 
   if (data.enableDataLayerMapping) {
     const userDataFromDataLayer = copyFromDataLayerWithVersion('user_data');
-    if (getType(userDataFromDataLayer) === 'object') {
-      addUserData(userData, userDataFromDataLayer, true);
-    }
+    // The External ID can also be a top-level key, so the mapping runs without user_data too.
+    addUserData(
+      userData,
+      getType(userDataFromDataLayer) === 'object' ? userDataFromDataLayer : {},
+      true
+    );
   }
 
   if (getType(data.userDataFromVariable) === 'object') {
@@ -582,29 +588,64 @@ function addGA4EventParameters(eventParameters, ecommerce) {
   return eventParameters;
 }
 
+function getConsentCallbacksKey(consentType) {
+  return 'oa_consent_callbacks_' + consentType;
+}
+
 function runOnConsentGranted(consentType, isManualOrGCMConsentGranted, callback) {
   if (isManualOrGCMConsentGranted) {
     callback();
     return;
   }
 
-  if (data.enableGoogleConsentMode && !isManualOrGCMConsentGranted) {
-    const callbacksKey = 'oa_consent_callbacks_' + consentType;
-    const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
-    queuedCallbacks.push(callback);
-    templateStorage.setItem(callbacksKey, queuedCallbacks);
+  if (!data.enableGoogleConsentMode) return;
 
-    const listenerAddedKey = 'oa_consent_listener_added_' + consentType;
-    if (!templateStorage.getItem(listenerAddedKey)) {
-      templateStorage.setItem(listenerAddedKey, true);
-      addConsentListener(consentType, (type, granted) => {
-        if (type !== consentType || !granted) return;
-        const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
-        templateStorage.setItem(callbacksKey, []);
-        queuedCallbacks.forEach((cb) => cb());
-      });
-    }
+  // User data is hashed asynchronously, so consent may have been granted since the tag was fired.
+  // The listener may have already run then, and a callback stored now would wait for the next grant.
+  if (isConsentGranted(consentType)) {
+    updatePixelConsent(true);
+    callback();
+    return;
   }
+
+  const callbacksKey = getConsentCallbacksKey(consentType);
+  const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
+  queuedCallbacks.push(callback);
+  templateStorage.setItem(callbacksKey, queuedCallbacks);
+}
+
+// Mirrors the Google Consent Mode state into the pixel's own consent state, on this and on later changes.
+function syncPixelConsent(consentType, isGranted) {
+  updatePixelConsent(isGranted);
+
+  const listenerAddedKey = 'oa_consent_listener_added_' + consentType;
+  if (templateStorage.getItem(listenerAddedKey)) return;
+  templateStorage.setItem(listenerAddedKey, true);
+
+  addConsentListener(consentType, (type, granted) => {
+    if (type !== consentType) return;
+
+    // Must reach the pixel before the queued events, otherwise a stored refusal drops them.
+    updatePixelConsent(granted);
+    if (!granted) return;
+
+    const callbacksKey = getConsentCallbacksKey(consentType);
+    const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
+    templateStorage.setItem(callbacksKey, []);
+    queuedCallbacks.forEach((cb) => cb());
+  });
+}
+
+// Only changes are sent. A denial is sent only after a grant: before one, the SDK is not loaded, and
+// a queued denial would delete the click ID of a visitor who grants consent later on the page.
+function updatePixelConsent(isGranted) {
+  const pixelConsentKey = 'oa_pixel_consent_granted';
+  const wasGranted = templateStorage.getItem(pixelConsentKey) === true;
+  if (wasGranted === isGranted) return;
+
+  templateStorage.setItem(pixelConsentKey, isGranted);
+  const queue = getOrCreateQueue();
+  queue('consent', isGranted);
 }
 
 function loadSDK() {

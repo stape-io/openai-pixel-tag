@@ -61,7 +61,7 @@ Securely enrich events with user identifiers to improve ad attribution. The tag 
 User data can be sourced from:
 
 - A manually entered table.
-- The Data Layer (`user_data` object).
+- The Data Layer (`user_data` object, plus the top-level `external_id`, `user_id` or `userId` keys for the External ID).
 - A custom variable (e.g., a User-Provided Data Variable).
 
 ### Event User Data Enhancement
@@ -75,7 +75,7 @@ When enabled, user data is stored in `localStorage` (under the key `gtmeec-oa`) 
 The tag supports two mutually exclusive consent modes:
 
 - **Manual Consent** (`consentGranted` field) — explicitly grant or deny consent for the pixel to fire. Values treated as denied: `false`, `"false"`, `0`, `"0"`, `"denied"`.
-- **Google Consent Mode** — when enabled, the tag checks the `ad_storage` consent signal. If consent is denied at tag execution time, events and the SDK load are queued via a consent listener and dispatched automatically once `ad_storage` is granted.
+- **Google Consent Mode** — when enabled, the tag checks the `ad_storage` consent signal. If consent is denied at tag execution time, events and the SDK load are queued via a consent listener and dispatched automatically once `ad_storage` is granted. The `ad_storage` state is also passed to the pixel's own consent setting (`oaiq('consent', ...)`): a grant clears a refusal the pixel stored earlier, and a denial after the SDK has loaded stops the pixel and removes its cookies. No separate consent tags are needed, and `ad_storage` takes precedence over a refusal stored by a direct `oaiq('consent', false)` call.
 
 ### Server-Side Deduplication
 
