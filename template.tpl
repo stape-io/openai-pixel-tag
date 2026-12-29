@@ -173,7 +173,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "enableDataLayerMapping",
         "checkboxText": "Enable automatic User Data and Event Parameters mapping from the Data Layer",
         "simpleValueType": true,
-        "help": "If enabled, the tag will map standard User Data and Event Parameters automatically from the Data Layer.\n\u003cbr/\u003e\u003cbr/\u003e\nThe tag parses the Universal Analytics,  \u003ca href\u003d\"https://developers.google.com/analytics/devguides/collection/ga4/ecommerce\"\u003eGA4\u003c/a\u003e and \u003ca href\u003d\"https://developers.google.com/tag-platform/tag-manager/server-side/common-event-data\"\u003eCommon Event Data\u003c/a\u003e formats.\n\u003cbr/\u003e\u003cbr/\u003e\n\u003cb\u003eEvent Parameters\u003c/b\u003e auto-mapped parameters:\n\u003cul\u003e\n\u003cli\u003e\u003cb\u003eContents\u003c/b\u003e: GA4 \u003ci\u003eitem[]\u003c/i\u003e or  UA \u003ci\u003eecommerce[action].products[]\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eAmount\u003c/b\u003e (the tag always considers the auto-mapped value to be in the currency regular unit and it converts to the lowest unit according to the currency): GA4 \u003ci\u003evalue\u003c/i\u003e or UA \u003ci\u003eecommerce[action].revenue\u003c/i\u003e from Data Layer, or Sum of GA4 \u003ci\u003eitem[].quantity\u003c/i\u003e * \u003ci\u003eitem[].price\u003c/i\u003e or  UA \u003ci\u003eecommerce[action].products[].quantity\u003c/i\u003e * \u003ci\u003eecommerce[action].products[].price\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCurrency\u003c/b\u003e: GA4 \u003ci\u003eitem[0].currency\u003c/i\u003e or GA4 \u003ci\u003ecurrency\u003c/i\u003e or  UA \u003ci\u003eecommerce.currencyCode\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003c/ul\u003e\n\u003cbr/\u003e\n\u003cb\u003eUser Data\u003c/b\u003e auto-mapped parameters:\n\u003cul\u003e\n\u003cli\u003e\u003cb\u003eEmail Address\u003c/b\u003e: \u003ci\u003eemail\u003c/i\u003e, \u003ci\u003esha256_email_address\u003c/i\u003e, \u003ci\u003eemail_sha256\u003c/i\u003e, \u003ci\u003eemail_address\u003c/i\u003e, \u003ci\u003eemail\u003c/i\u003e or \u003ci\u003eem\u003c/i\u003e keys from  \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eExternal ID SHA256 Hashed\u003c/b\u003e: \u003ci\u003euser_id\u003c/i\u003e, \u003ci\u003euserId\u003c/i\u003e or \u003ci\u003eexternal_id\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003ePhone Number\u003c/b\u003e: \u003ci\u003ephone_number\u003c/i\u003e, \u003ci\u003ephone\u003c/i\u003e or \u003ci\u003eph\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eFirst Name\u003c/b\u003e: \u003ci\u003efirst_name\u003c/i\u003e, \u003ci\u003efirstName\u003c/i\u003e or \u003ci\u003efn\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eLast Name\u003c/b\u003e: \u003ci\u003elast_name\u003c/i\u003e, \u003ci\u003elastName\u003c/i\u003e or \u003ci\u003eln\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCity\u003c/b\u003e: \u003ci\u003ecity\u003c/i\u003e, \u003ci\u003ect\u003c/i\u003e, \u003ci\u003eaddress.city\u003c/i\u003e or \u003ci\u003eaddress[0].city\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eZIP Code\u003c/b\u003e: \u003ci\u003ezip\u003c/i\u003e, \u003ci\u003epostal_code\u003c/i\u003e, \u003ci\u003ezp\u003c/i\u003e, \u003ci\u003eaddress.postal_code\u003c/i\u003e, \u003ci\u003eaddress[0].postal_code\u003c/i\u003e, \u003ci\u003eaddress.zip\u003c/i\u003e or \u003ci\u003eaddress[0].zip\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCountry\u003c/b\u003e: \u003ci\u003ecountry\u003c/i\u003e, \u003ci\u003eaddress.country\u003c/i\u003e, or \u003ci\u003eaddress[0].country\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eRegion\u003c/b\u003e: \u003ci\u003eregion\u003c/i\u003e, \u003ci\u003estate\u003c/i\u003e, \u003ci\u003est\u003c/i\u003e, \u003ci\u003eaddress.region\u003c/i\u003e, \u003ci\u003eaddress[0].region\u003c/i\u003e, \u003ci\u003eaddress.state\u003c/i\u003e or \u003ci\u003eaddress[0].state\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003c/ul\u003e",
+        "help": "If enabled, the tag will map standard User Data and Event Parameters automatically from the Data Layer.\n\u003cbr/\u003e\u003cbr/\u003e\nThe tag parses the Universal Analytics,  \u003ca href\u003d\"https://developers.google.com/analytics/devguides/collection/ga4/ecommerce\"\u003eGA4\u003c/a\u003e and \u003ca href\u003d\"https://developers.google.com/tag-platform/tag-manager/server-side/common-event-data\"\u003eCommon Event Data\u003c/a\u003e formats.\n\u003cbr/\u003e\u003cbr/\u003e\n\u003cb\u003eEvent Parameters\u003c/b\u003e auto-mapped parameters:\n\u003cul\u003e\n\u003cli\u003e\u003cb\u003eContents\u003c/b\u003e: GA4 \u003ci\u003eitem[]\u003c/i\u003e or  UA \u003ci\u003eecommerce[action].products[]\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eAmount\u003c/b\u003e (the tag always considers the auto-mapped value to be in the currency regular unit and it converts to the lowest unit according to the currency): GA4 \u003ci\u003evalue\u003c/i\u003e or UA \u003ci\u003eecommerce[action].revenue\u003c/i\u003e from Data Layer, or Sum of GA4 \u003ci\u003eitem[].quantity\u003c/i\u003e * \u003ci\u003eitem[].price\u003c/i\u003e or  UA \u003ci\u003eecommerce[action].products[].quantity\u003c/i\u003e * \u003ci\u003eecommerce[action].products[].price\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCurrency\u003c/b\u003e: GA4 \u003ci\u003eitem[0].currency\u003c/i\u003e or GA4 \u003ci\u003ecurrency\u003c/i\u003e or  UA \u003ci\u003eecommerce.currencyCode\u003c/i\u003e from Data Layer\u003c/li\u003e\n\u003c/ul\u003e\n\u003cbr/\u003e\n\u003cb\u003eUser Data\u003c/b\u003e auto-mapped parameters:\n\u003cul\u003e\n\u003cli\u003e\u003cb\u003eEmail Address\u003c/b\u003e: \u003ci\u003eemail\u003c/i\u003e, \u003ci\u003esha256_email_address\u003c/i\u003e, \u003ci\u003eemail_sha256\u003c/i\u003e, \u003ci\u003eemail_address\u003c/i\u003e, \u003ci\u003eemail\u003c/i\u003e or \u003ci\u003eem\u003c/i\u003e keys from  \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eExternal ID SHA256 Hashed\u003c/b\u003e: \u003ci\u003euser_id\u003c/i\u003e, \u003ci\u003euserId\u003c/i\u003e or \u003ci\u003eexternal_id\u003c/i\u003e keys from the Data Layer or from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003ePhone Number\u003c/b\u003e: \u003ci\u003ephone_number\u003c/i\u003e, \u003ci\u003ephone\u003c/i\u003e or \u003ci\u003eph\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eFirst Name\u003c/b\u003e: \u003ci\u003efirst_name\u003c/i\u003e, \u003ci\u003efirstName\u003c/i\u003e or \u003ci\u003efn\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eLast Name\u003c/b\u003e: \u003ci\u003elast_name\u003c/i\u003e, \u003ci\u003elastName\u003c/i\u003e or \u003ci\u003eln\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCity\u003c/b\u003e: \u003ci\u003ecity\u003c/i\u003e, \u003ci\u003ect\u003c/i\u003e, \u003ci\u003eaddress.city\u003c/i\u003e or \u003ci\u003eaddress[0].city\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eZIP Code\u003c/b\u003e: \u003ci\u003ezip\u003c/i\u003e, \u003ci\u003epostal_code\u003c/i\u003e, \u003ci\u003ezp\u003c/i\u003e, \u003ci\u003eaddress.postal_code\u003c/i\u003e, \u003ci\u003eaddress[0].postal_code\u003c/i\u003e, \u003ci\u003eaddress.zip\u003c/i\u003e or \u003ci\u003eaddress[0].zip\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eCountry\u003c/b\u003e: \u003ci\u003ecountry\u003c/i\u003e, \u003ci\u003eaddress.country\u003c/i\u003e, or \u003ci\u003eaddress[0].country\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eRegion\u003c/b\u003e: \u003ci\u003eregion\u003c/i\u003e, \u003ci\u003estate\u003c/i\u003e, \u003ci\u003est\u003c/i\u003e, \u003ci\u003eaddress.region\u003c/i\u003e, \u003ci\u003eaddress[0].region\u003c/i\u003e, \u003ci\u003eaddress.state\u003c/i\u003e or \u003ci\u003eaddress[0].state\u003c/i\u003e keys from the \u003ci\u003euser_data\u003c/i\u003e object in the Data Layer\u003c/li\u003e\n\u003c/ul\u003e",
         "defaultValue": true,
         "subParams": [
           {
@@ -276,7 +276,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "enableGoogleConsentMode",
         "checkboxText": "Enable Google Consent Mode support",
         "simpleValueType": true,
-        "help": "When enabled, this tag checks for the Google Consent Mode \u003ci\u003ead_storage\u003c/i\u003e consent. \n\u003cbr/\u003e\u003cbr/\u003e\nIf \u003ci\u003ead_storage\u003c/i\u003e consent is \u003cb\u003edenied\u003c/b\u003e, the tag will not load the JS SDK, and it will prevent events from being sent until user consent is explicitly granted. After consent is \u003cb\u003egranted\u003c/b\u003e on the page, the JS SDK will load and events that were previously queued in the page before consent was granted will be sent.\n\u003cbr/\u003e\u003cbr/\u003e\nIf \u003ci\u003ead_storage\u003c/i\u003e consent is \u003cb\u003egranted\u003c/b\u003e (initially or later), the tag will load the JS SDK and send events."
+        "help": "When enabled, this tag checks for the Google Consent Mode \u003ci\u003ead_storage\u003c/i\u003e consent. \n\u003cbr/\u003e\u003cbr/\u003e\nIf \u003ci\u003ead_storage\u003c/i\u003e consent is \u003cb\u003edenied\u003c/b\u003e, the tag will not load the JS SDK, and it will prevent events from being sent until user consent is explicitly granted. After consent is \u003cb\u003egranted\u003c/b\u003e on the page, the JS SDK will load and events that were previously queued in the page before consent was granted will be sent.\n\u003cbr/\u003e\u003cbr/\u003e\nIf \u003ci\u003ead_storage\u003c/i\u003e consent is \u003cb\u003egranted\u003c/b\u003e (initially or later), the tag will load the JS SDK and send events.\n\u003cbr/\u003e\u003cbr/\u003e\nThe \u003ci\u003ead_storage\u003c/i\u003e state is also passed to the OpenAI Pixel\u0027s own consent setting when consent is granted, and when it changes on the page. A grant clears a refusal the Pixel stored earlier, and a later denial stops the Pixel and removes its cookies. You don\u0027t need separate \u003ci\u003eoaiq(\u0027consent\u0027, ...)\u003c/i\u003e calls, and \u003ci\u003ead_storage\u003c/i\u003e takes precedence over a refusal stored by one."
       }
     ]
   },
@@ -615,6 +615,9 @@ if (pixelIds.length === 0) {
 // Manual: only reaches here with consent granted.
 // GCM: reaches here in any case (granted or denied)
 getOrCreateQueue();
+if (data.enableGoogleConsentMode) {
+  syncPixelConsent('ad_storage', isManualOrGCMConsentGranted);
+}
 sendEvent(data, isManualOrGCMConsentGranted, pixelIds);
 pushEventIdToDataLayer(data);
 
@@ -749,9 +752,12 @@ function getUserData(data, isManualOrGCMConsentGranted, onDone) {
 
   if (data.enableDataLayerMapping) {
     const userDataFromDataLayer = copyFromDataLayerWithVersion('user_data');
-    if (getType(userDataFromDataLayer) === 'object') {
-      addUserData(userData, userDataFromDataLayer, true);
-    }
+    // The External ID can also be a top-level key, so the mapping runs without user_data too.
+    addUserData(
+      userData,
+      getType(userDataFromDataLayer) === 'object' ? userDataFromDataLayer : {},
+      true
+    );
   }
 
   if (getType(data.userDataFromVariable) === 'object') {
@@ -1143,29 +1149,64 @@ function addGA4EventParameters(eventParameters, ecommerce) {
   return eventParameters;
 }
 
+function getConsentCallbacksKey(consentType) {
+  return 'oa_consent_callbacks_' + consentType;
+}
+
 function runOnConsentGranted(consentType, isManualOrGCMConsentGranted, callback) {
   if (isManualOrGCMConsentGranted) {
     callback();
     return;
   }
 
-  if (data.enableGoogleConsentMode && !isManualOrGCMConsentGranted) {
-    const callbacksKey = 'oa_consent_callbacks_' + consentType;
-    const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
-    queuedCallbacks.push(callback);
-    templateStorage.setItem(callbacksKey, queuedCallbacks);
+  if (!data.enableGoogleConsentMode) return;
 
-    const listenerAddedKey = 'oa_consent_listener_added_' + consentType;
-    if (!templateStorage.getItem(listenerAddedKey)) {
-      templateStorage.setItem(listenerAddedKey, true);
-      addConsentListener(consentType, (type, granted) => {
-        if (type !== consentType || !granted) return;
-        const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
-        templateStorage.setItem(callbacksKey, []);
-        queuedCallbacks.forEach((cb) => cb());
-      });
-    }
+  // User data is hashed asynchronously, so consent may have been granted since the tag was fired.
+  // The listener may have already run then, and a callback stored now would wait for the next grant.
+  if (isConsentGranted(consentType)) {
+    updatePixelConsent(true);
+    callback();
+    return;
   }
+
+  const callbacksKey = getConsentCallbacksKey(consentType);
+  const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
+  queuedCallbacks.push(callback);
+  templateStorage.setItem(callbacksKey, queuedCallbacks);
+}
+
+// Mirrors the Google Consent Mode state into the pixel's own consent state, on this and on later changes.
+function syncPixelConsent(consentType, isGranted) {
+  updatePixelConsent(isGranted);
+
+  const listenerAddedKey = 'oa_consent_listener_added_' + consentType;
+  if (templateStorage.getItem(listenerAddedKey)) return;
+  templateStorage.setItem(listenerAddedKey, true);
+
+  addConsentListener(consentType, (type, granted) => {
+    if (type !== consentType) return;
+
+    // Must reach the pixel before the queued events, otherwise a stored refusal drops them.
+    updatePixelConsent(granted);
+    if (!granted) return;
+
+    const callbacksKey = getConsentCallbacksKey(consentType);
+    const queuedCallbacks = templateStorage.getItem(callbacksKey) || [];
+    templateStorage.setItem(callbacksKey, []);
+    queuedCallbacks.forEach((cb) => cb());
+  });
+}
+
+// Only changes are sent. A denial is sent only after a grant: before one, the SDK is not loaded, and
+// a queued denial would delete the click ID of a visitor who grants consent later on the page.
+function updatePixelConsent(isGranted) {
+  const pixelConsentKey = 'oa_pixel_consent_granted';
+  const wasGranted = templateStorage.getItem(pixelConsentKey) === true;
+  if (wasGranted === isGranted) return;
+
+  templateStorage.setItem(pixelConsentKey, isGranted);
+  const queue = getOrCreateQueue();
+  queue('consent', isGranted);
 }
 
 function loadSDK() {
@@ -1651,50 +1692,33 @@ scenarios:
     assertThat(injectScriptCalls[0].url).isEqualTo('https://bzrcdn.openai.com/sdk/oaiq.min.js');
     assertThat(injectScriptCalls[0].cacheToken).isEqualTo('openaiPixel');
 
+    // Without Google Consent Mode, the pixel's own consent state is left alone.
+    assertThat(queueCalls.filter((c) => c[0] === 'consent').length).isEqualTo(0);
+    assertApi('addConsentListener').wasNotCalled();
+
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: '[Multiple Pixel IDs] Comma-separated string sends init and measureSingle
-    per Pixel ID'
+- name: '[Multiple Pixel IDs] String or array sends init and measureSingle per Pixel
+    ID'
   code: |-
-    const testData = assign(assign({}, mockData), { pixelId: 'PIXEL_A, PIXEL_B ,,PIXEL_C' });
+    [
+      { pixelId: 'PIXEL_A, PIXEL_B ,,PIXEL_C', expected: ['PIXEL_A', 'PIXEL_B', 'PIXEL_C'] },
+      { pixelId: ['PIXEL_A', ' PIXEL_B ', ''], expected: ['PIXEL_A', 'PIXEL_B'] }
+    ].forEach((scenario) => {
+      queueCalls = [];
 
-    runCode(testData);
+      runCode(assign(assign({}, mockData), { pixelId: scenario.pixelId }));
 
-    const initCalls = queueCalls.filter((c) => c[0] === 'init');
-    assertThat(initCalls.length).isEqualTo(3);
-    assertThat(initCalls[0][1].pixelId).isEqualTo('PIXEL_A');
-    assertThat(initCalls[1][1].pixelId).isEqualTo('PIXEL_B');
-    assertThat(initCalls[2][1].pixelId).isEqualTo('PIXEL_C');
+      const initCalls = queueCalls.filter((c) => c[0] === 'init');
+      assertThat(initCalls.map((c) => c[1].pixelId)).isEqualTo(scenario.expected);
 
-    const measureCalls = getMeasureCalls();
-    assertThat(measureCalls.length).isEqualTo(3);
-    assertThat(measureCalls[0][4]).isEqualTo('PIXEL_A');
-    assertThat(measureCalls[1][4]).isEqualTo('PIXEL_B');
-    assertThat(measureCalls[2][4]).isEqualTo('PIXEL_C');
-    assertThat(measureCalls[0][1]).isEqualTo('page_viewed');
-    assertThat(measureCalls[1][1]).isEqualTo('page_viewed');
-    assertThat(measureCalls[2][1]).isEqualTo('page_viewed');
+      const measureCalls = getMeasureCalls();
+      assertThat(measureCalls.map((c) => c[4])).isEqualTo(scenario.expected);
+      assertThat(measureCalls.map((c) => c[1])).isEqualTo(scenario.expected.map(() => 'page_viewed'));
 
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
-- name: '[Multiple Pixel IDs] Array value sends init and measureSingle per Pixel ID'
-  code: |-
-    const testData = assign(assign({}, mockData), { pixelId: ['PIXEL_A', ' PIXEL_B ', ''] });
-
-    runCode(testData);
-
-    const initCalls = queueCalls.filter((c) => c[0] === 'init');
-    assertThat(initCalls.length).isEqualTo(2);
-    assertThat(initCalls[0][1].pixelId).isEqualTo('PIXEL_A');
-    assertThat(initCalls[1][1].pixelId).isEqualTo('PIXEL_B');
-
-    const measureCalls = getMeasureCalls();
-    assertThat(measureCalls.length).isEqualTo(2);
-    assertThat(measureCalls[0][4]).isEqualTo('PIXEL_A');
-    assertThat(measureCalls[1][4]).isEqualTo('PIXEL_B');
-
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
+      assertApi('gtmOnSuccess').wasCalled();
+      assertApi('gtmOnFailure').wasNotCalled();
+    });
 - name: '[Multiple Pixel IDs] Missing or empty Pixel ID calls gtmOnFailure'
   code: |-
     [undefined, '', ',,', []].forEach((value) => {
@@ -1729,11 +1753,17 @@ scenarios:
     const testData = assign(assign({}, mockData), { enableGoogleConsentMode: true });
     mock('isConsentGranted', () => false);
 
+    let addConsentListenerCallCount = 0;
+    mock('addConsentListener', () => {
+      addConsentListenerCallCount++;
+    });
+
+    runCode(testData);
     runCode(testData);
 
     assertThat(queueCalls.length).isEqualTo(0);
     assertThat(injectScriptCalls.length).isEqualTo(0);
-    assertApi('addConsentListener').wasCalled();
+    assertThat(addConsentListenerCallCount).isEqualTo(1);
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
 - name: '[Consent] GCM listener fires queued callbacks when consent is later granted'
@@ -1753,7 +1783,14 @@ scenarios:
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
 
+    // A denial that follows no grant has nothing to withdraw from the pixel.
+    consentListenerCallback('ad_storage', false);
+    assertThat(queueCalls.length).isEqualTo(0);
+
     consentListenerCallback('ad_storage', true);
+
+    assertThat(queueCalls.map((c) => c[0])).isEqualTo(['consent', 'init', 'measureSingle']);
+    assertThat(queueCalls[0][1]).isTrue();
 
     const initCalls = queueCalls.filter((c) => c[0] === 'init');
     assertThat(initCalls.length).isEqualTo(1);
@@ -1787,22 +1824,83 @@ scenarios:
     assertThat(injectScriptCalls.length).isEqualTo(1);
     assertThat(injectScriptCalls[0].url).isEqualTo('https://bzrcdn.openai.com/sdk/oaiq.min.js');
     assertApi('gtmOnFailure').wasNotCalled();
-- name: '[Consent] GCM listener is registered only once across multiple runCode calls'
+- name: '[Consent] GCM grant, withdrawal and new grant are passed to the pixel once
+    each'
   code: |-
     const testData = assign(assign({}, mockData), { enableGoogleConsentMode: true });
-    mock('isConsentGranted', () => false);
 
-    let addConsentListenerCallCount = 0;
-    mock('addConsentListener', () => {
-      addConsentListenerCallCount++;
+    const consentListenerCallbacks = [];
+    mock('addConsentListener', (type, callback) => {
+      consentListenerCallbacks.push(callback);
     });
+    const getConsentCalls = () => queueCalls.filter((c) => c[0] === 'consent').map((c) => c[1]);
 
     runCode(testData);
     runCode(testData);
 
-    assertThat(addConsentListenerCallCount).isEqualTo(1);
+    assertThat(consentListenerCallbacks.length).isEqualTo(1);
+    assertThat(queueCalls[0]).isEqualTo(['consent', true]);
+    assertThat(getConsentCalls()).isEqualTo([true]);
+
+    consentListenerCallbacks[0]('analytics_storage', false);
+    assertThat(getConsentCalls()).isEqualTo([true]);
+
+    consentListenerCallbacks[0]('ad_storage', false);
+    consentListenerCallbacks[0]('ad_storage', false);
+    assertThat(getConsentCalls()).isEqualTo([true, false]);
+
+    // Fired while denied: held back until the new grant, which reaches the pixel first.
+    mock('isConsentGranted', () => false);
+    const callsBeforeDeniedRun = queueCalls.length;
+    runCode(testData);
+    assertThat(queueCalls.length).isEqualTo(callsBeforeDeniedRun);
+
+    consentListenerCallbacks[0]('ad_storage', true);
+    assertThat(queueCalls.slice(callsBeforeDeniedRun).map((c) => c[0])).isEqualTo([
+      'consent', 'init', 'measureSingle'
+    ]);
+    assertThat(getConsentCalls()).isEqualTo([true, false, true]);
+
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
+- name: '[Consent] GCM grant received while user data is being hashed does not lose
+    the event'
+  code: |-
+    [
+      (grant, finishHashing) => { grant(); finishHashing(); },
+      (grant, finishHashing) => { finishHashing(); grant(); }
+    ].forEach((runInOrder) => {
+      queueCalls = [];
+      injectScriptCalls = [];
+      templateStorageData = {};
+
+      let isGranted = false;
+      mock('isConsentGranted', () => isGranted);
+      let consentListenerCallback;
+      mock('addConsentListener', (type, callback) => {
+        consentListenerCallback = callback;
+      });
+      let onHashed;
+      mock('sha256', (input, successCb) => {
+        onHashed = () => successCb('hashed_' + input);
+      });
+
+      runCode(assign(assign({}, mockData), {
+        enableGoogleConsentMode: true,
+        enableAdvancedMatching: true,
+        userDataList: [{ name: 'email_sha256', value: 'user@example.com' }]
+      }));
+
+      isGranted = true;
+      runInOrder(() => consentListenerCallback('ad_storage', true), () => onHashed());
+
+      assertThat(queueCalls.map((c) => c[0])).isEqualTo(['consent', 'init', 'measureSingle']);
+      assertThat(queueCalls[1][1].user.email_sha256).isEqualTo('hashed_user@example.com');
+      assertThat(injectScriptCalls.length).isEqualTo(1);
+
+      assertApi('gtmOnSuccess').wasCalled();
+      assertApi('gtmOnFailure').wasNotCalled();
+    });
 - name: '[Queue] Reuses an existing window queue and creates a new one when absent'
   code: |-
     // Path 1: queue already exists — createArgumentsQueue must NOT be called
@@ -2239,35 +2337,14 @@ scenarios:
 
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: '[User Data Hashing] Unhashed email and externalId are hashed before init
-    call'
+- name: '[User Data Hashing] Unhashed identifiers are normalized and hashed before
+    init call'
   code: |-
     const testData = assign(assign({}, mockData), {
       enableAdvancedMatching: true,
       userDataList: [
         { name: 'email_sha256', value: 'user@Example.com' },
-        { name: 'external_id_sha256', value: '  user123  ' }
-      ]
-    });
-
-    runCode(testData);
-
-    const initCalls = queueCalls.filter((c) => c[0] === 'init');
-    assertThat(initCalls.length).isEqualTo(1);
-    const user = initCalls[0][1].user;
-    assertThat(user).isDefined();
-    // sha256 mock returns 'hashed_' + normalizedValue; email is lowercased+trimmed, externalId is trimmed
-    assertThat(user.email_sha256).isEqualTo('hashed_user@example.com');
-    assertThat(user.external_id_sha256).isEqualTo('hashed_user123');
-
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
-- name: '[User Data Hashing] Unhashed phone, first name and last name are normalized
-    and hashed before init call'
-  code: |-
-    const testData = assign(assign({}, mockData), {
-      enableAdvancedMatching: true,
-      userDataList: [
+        { name: 'external_id_sha256', value: '  user123  ' },
         { name: 'phone_number_sha256', value: '+1 (415) 555-2671' },
         { name: 'first_name_sha256', value: 'Mary Jane' },
         { name: 'last_name_sha256', value: "O'Connor" }
@@ -2278,21 +2355,26 @@ scenarios:
 
     const initCalls = queueCalls.filter((c) => c[0] === 'init');
     assertThat(initCalls.length).isEqualTo(1);
-    const user = initCalls[0][1].user;
-    assertThat(user).isDefined();
-    // sha256 mock returns 'hashed_' + normalizedValue
-    assertThat(user.phone_number_sha256).isEqualTo('hashed_14155552671');
-    assertThat(user.first_name_sha256).isEqualTo('hashed_maryjane');
-    assertThat(user.last_name_sha256).isEqualTo('hashed_oconnor');
+    // sha256 mock returns 'hashed_' + normalizedValue; email is lowercased+trimmed, externalId is trimmed
+    assertThat(initCalls[0][1].user).isEqualTo({
+      email_sha256: 'hashed_user@example.com',
+      external_id_sha256: 'hashed_user123',
+      phone_number_sha256: 'hashed_14155552671',
+      first_name_sha256: 'hashed_maryjane',
+      last_name_sha256: 'hashed_oconnor'
+    });
 
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: '[User Data Hashing] Already-hashed phone, first name and last name pass
-    through without re-hashing'
+- name: '[User Data Hashing] Already-hashed identifiers pass through without re-hashing'
   code: |-
-    const alreadyHashedPhone = '45569da57f4b7bf472d7a864ef4781451cae6383fee9fb0ae40c59aa1ce475b7';
-    const alreadyHashedFirstName = '4cfdde69bde68452d2921db3186d45b8bc825df51e16b94b9517471589eb4f6f';
-    const alreadyHashedLastName = '55b5c51f8670181b0454a698c930ee641890c5c80b1e7da87e39a768aa8231ac';
+    const hashedUser = {
+      email_sha256: 'b4c9a289323b21a01c3e940f150eb9b8c542587f1abfd8f0e1cc1ffc5e475514',
+      external_id_sha256: '73d83a078369bb4f0971b317aa7797a91cf5c0df1b62161c2e47d75c33ab5b6e',
+      phone_number_sha256: '45569da57f4b7bf472d7a864ef4781451cae6383fee9fb0ae40c59aa1ce475b7',
+      first_name_sha256: '4cfdde69bde68452d2921db3186d45b8bc825df51e16b94b9517471589eb4f6f',
+      last_name_sha256: '55b5c51f8670181b0454a698c930ee641890c5c80b1e7da87e39a768aa8231ac'
+    };
 
     let sha256CallCount = 0;
     mock('sha256', (input, successCb) => {
@@ -2300,25 +2382,16 @@ scenarios:
       successCb('hashed_' + input);
     });
 
-    const testData = assign(assign({}, mockData), {
+    runCode(assign(assign({}, mockData), {
       enableAdvancedMatching: true,
-      userDataList: [
-        { name: 'phone_number_sha256', value: alreadyHashedPhone },
-        { name: 'first_name_sha256', value: alreadyHashedFirstName },
-        { name: 'last_name_sha256', value: alreadyHashedLastName }
-      ]
-    });
-
-    runCode(testData);
+      userDataList: Object.keys(hashedUser).map((name) => ({ name: name, value: hashedUser[name] }))
+    }));
 
     assertThat(sha256CallCount).isEqualTo(0);
 
     const initCalls = queueCalls.filter((c) => c[0] === 'init');
     assertThat(initCalls.length).isEqualTo(1);
-    const user = initCalls[0][1].user;
-    assertThat(user.phone_number_sha256).isEqualTo(alreadyHashedPhone);
-    assertThat(user.first_name_sha256).isEqualTo(alreadyHashedFirstName);
-    assertThat(user.last_name_sha256).isEqualTo(alreadyHashedLastName);
+    assertThat(initCalls[0][1].user).isEqualTo(hashedUser);
 
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
@@ -2349,38 +2422,35 @@ scenarios:
 
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: '[User Data Hashing] Already-hashed email and externalId pass through without
-    re-hashing'
+- name: '[User Data Mapping] Top-level external_id, user_id or userId is mapped with
+    or without user_data'
   code: |-
-    const alreadyHashedEmail = 'b4c9a289323b21a01c3e940f150eb9b8c542587f1abfd8f0e1cc1ffc5e475514';
-    const alreadyHashedId    = '73d83a078369bb4f0971b317aa7797a91cf5c0df1b62161c2e47d75c33ab5b6e';
+    [
+      { dataLayer: { external_id: 'id1' }, expected: { external_id_sha256: 'hashed_id1' } },
+      { dataLayer: { user_id: 'id2' }, expected: { external_id_sha256: 'hashed_id2' } },
+      { dataLayer: { userId: 'id3' }, expected: { external_id_sha256: 'hashed_id3' } },
+      {
+        dataLayer: { user_id: 'id4', user_data: { user_id: 'id5' } },
+        expected: { external_id_sha256: 'hashed_id5' }
+      },
+      // The other fields are read from user_data only.
+      { dataLayer: { country: 'US', city: 'Austin' }, expected: undefined },
+      { dataLayer: {}, expected: undefined }
+    ].forEach((scenario) => {
+      queueCalls = [];
+      mock('copyFromDataLayer', (key) => scenario.dataLayer[key]);
 
-    let sha256CallCount = 0;
-    mock('sha256', (input, successCb) => {
-      sha256CallCount++;
-      successCb('hashed_' + input);
+      runCode(assign(assign({}, mockData), {
+        enableAdvancedMatching: true,
+        enableDataLayerMapping: true
+      }));
+
+      const initCalls = queueCalls.filter((c) => c[0] === 'init');
+      assertThat(initCalls.length).isEqualTo(1);
+      assertThat(initCalls[0][1].user).isEqualTo(scenario.expected);
+      assertApi('gtmOnSuccess').wasCalled();
+      assertApi('gtmOnFailure').wasNotCalled();
     });
-
-    const testData = assign(assign({}, mockData), {
-      enableAdvancedMatching: true,
-      userDataList: [
-        { name: 'email_sha256', value: alreadyHashedEmail },
-        { name: 'external_id_sha256', value: alreadyHashedId }
-      ]
-    });
-
-    runCode(testData);
-
-    assertThat(sha256CallCount).isEqualTo(0);
-
-    const initCalls = queueCalls.filter((c) => c[0] === 'init');
-    assertThat(initCalls.length).isEqualTo(1);
-    const user = initCalls[0][1].user;
-    assertThat(user.email_sha256).isEqualTo(alreadyHashedEmail);
-    assertThat(user.external_id_sha256).isEqualTo(alreadyHashedId);
-
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
 - name: '[User Data Hashing] Sync hash path (dataTag256) produces correct user on
     init call'
   code: |-
@@ -2555,6 +2625,13 @@ setup: |-
 
 
 ___NOTES___
+
+2026-12-29 - Change Notes:
+  - Pass the Google Consent Mode `ad_storage` state to the OpenAI Pixel (`oaiq('consent', ...)`) when "Enable Google Consent Mode support" is on. A grant now clears a refusal the Pixel stored earlier, which used to block every later event, and a denial after the SDK has loaded now stops the Pixel and removes its cookies. `ad_storage` takes precedence over a refusal stored by a direct `oaiq('consent', false)` call
+  - With Google Consent Mode support on, a denial applies to the whole page, because the Pixel has a single consent state: it also stops direct `oaiq` calls and tags that use manual consent.
+  - Fix events being lost when consent was granted while User Data was still being hashed
+  - Map the External ID from the top-level `external_id`, `user_id` or `userId` Data Layer keys even when there is no `user_data` object, as the help text describes. Tags with Advanced Matching and Data Layer mapping enabled may start sending a hashed External ID
+  - Correct the help text: City, ZIP Code, Country and Region are read from the `user_data` object only
 
 2026-12-14 - Change Notes:
   - Enable "Use data only from the most recent Data Layer event where the data can be found (ignore recursive merges)" by default on new tags, so e-commerce data merged from an earlier push is not read by later events. Existing tags keep their saved value
